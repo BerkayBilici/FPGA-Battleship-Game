@@ -1,19 +1,19 @@
 FPGA Battleship Game - Advanced Edition
 
 Overview
-This is an advanced Battleship game project I developed for FPGA boards using Verilog. Instead of just a single round, I designed a Best of 3 match system. The system keeps track of the scores and resets the board for the next round until one player wins two rounds. I made this to improve my hardware design and state machine skills.
+This is an advanced Battleship game project we developed for FPGA boards using Verilog. Instead of just a single round, we designed a Best of 3 match system. The system keeps track of the scores and resets the board for the next round until one player wins two rounds. we made this to improve our hardware design and state machine skills.
 
 File Structure
 
 battleship.v : This is the core logic of the game. It contains the Finite State Machine (FSM) that handles ship placements, checks for hits, and manages the match scores.
 
-top.v : This is the top-level module. It connects the core logic to the physical pins of the FPGA, like the switches, buttons, and the seven-segment display. Note: I used some standard helper modules like clock dividers and debouncers here, but I only uploaded the main logic files to keep the repository clean.
+top.v : This is the top-level module. It connects the core logic to the physical pins of the FPGA, like the switches, buttons, and the seven-segment display. Note: we used some standard helper modules like clock dividers and debouncers here, but I only uploaded the main logic files to keep the repository clean.
 
 How It Works
 Player A and Player B use the FPGA switches to enter their ship coordinates and push buttons to confirm. The seven-segment display shows the current state, like whose turn it is, the scores, and error messages if a player tries to select an invalid coordinate. When a player hits a ship, the LEDs provide visual feedback.
 
 State Machine Logic
-I planned the entire game logic on paper using an ASM chart before writing the Verilog code. You can see the digital flow of my state machine below.
+We planned the entire game logic on paper using an ASM chart before writing the Verilog code. You can see the digital flow of our state machine below.
 
 ```mermaid
 flowchart TD
